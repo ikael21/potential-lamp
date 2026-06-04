@@ -1,0 +1,14 @@
+services:
+  sinatra:
+    build: .
+    volumes:
+      - .:/app:cached
+      - bundle_cache:/usr/local/bundle
+    ports:
+      - 4567:4567
+    environment:
+      APP_ENV: development
+
+
+volumes:
+  bundle_cache:

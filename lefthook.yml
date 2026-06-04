@@ -1,0 +1,15 @@
+pre-commit:
+  parallel: true
+  commands:
+    rubocop:
+      tags: sinatra
+      glob: "*.rb"
+      run: bundle exec rubocop --parallel --force-exclusion {staged_files}
+pre-push:
+  parallel: true
+  commands:
+    rubocop:
+      tags: sinatra
+      files: git diff --name-only main
+      glob: "*.rb"
+      run: bundle exec rubocop --parallel --force-exclusion {files}
