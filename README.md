@@ -18,7 +18,7 @@ You need the following software to be installed on your system:
 make app-build
 ```
 
-- Run application
+- Run application (app's running on `localhost:4567`)
 
 ```bash
 make app
